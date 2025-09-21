@@ -1,0 +1,332 @@
+/*----------------------------------------
+  Variables & Reset
+----------------------------------------*/
+:root {
+  --green-dark: #006b3f;       /* أخضر غامق */
+  --blue-light: #0099cc;       /* أزرق فاتح */
+  --white: #ffffff;            /* أبيض للخلفية */
+  --text-main: #000000;        /* أسود للنص */
+  --border-radius: 10px;
+  --box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  --font-family: "Tahoma", "Arial", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--white);
+  color: var(--text-main);
+  direction: rtl;
+  padding: 20px 40px;
+  line-height: 1.6;
+}
+
+/*----------------------------------------
+  Header
+----------------------------------------*/
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--white);
+  border-bottom: 4px solid var(--green-dark);
+  padding: 15px 25px;
+  margin-bottom: 30px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+.logo-container {
+  margin-bottom: 20px;
+}
+
+.title-container {
+  text-align: center;
+}
+
+header img {
+  height: 120px;
+  width: auto;
+  image-rendering: high-quality;
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+  filter: contrast(1.1) brightness(1.05);
+  transition: transform 0.3s ease;
+}
+
+header img:hover {
+  transform: scale(1.12);
+}
+
+header h1 {
+  color: var(--text-main);
+  font-size: 1.8em;
+  font-weight: bold;
+  margin: 0;
+}
+
+/*----------------------------------------
+  Counters Section
+----------------------------------------*/
+.counters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin: 40px 0;
+  padding: 0 20px;
+}
+
+.counter {
+  background-color: var(--white);
+  border: 2px solid var(--green-dark);
+  border-top: 6px solid var(--blue-light);
+  border-radius: var(--border-radius);
+  padding: 25px 35px;
+  min-width: 220px;
+  max-width: 280px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.counter::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s;
+}
+
+.counter:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  border-top-width: 8px;
+}
+
+.counter:hover::before {
+  left: 100%;
+}
+
+.counter span {
+  display: block;
+  font-size: 1.2em;
+  margin-bottom: 12px;
+  color: var(--text-main);
+  font-weight: 600;
+  line-height: 1.4;
+  min-height: 2.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.counter strong {
+  color: var(--green-dark);
+  font-size: 2.8em;
+  font-weight: bold;
+  display: block;
+  margin-top: 8px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+/*----------------------------------------
+  Table Sections
+----------------------------------------*/
+.table-section {
+  margin: 40px 0;
+}
+
+.table-section h2 {
+  color: var(--green-dark);
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-align: center;
+  padding: 15px;
+  background-color: var(--white);
+  border: 2px solid var(--green-dark);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+/*----------------------------------------
+  Main Table
+----------------------------------------*/
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  margin-top: 20px;
+  background-color: var(--white);
+  box-shadow: var(--box-shadow);
+}
+
+th, td {
+  padding: 15px 12px;
+  border: 1px solid #e0e0e0;
+  text-align: center;
+  font-size: 0.95em;
+  color: var(--text-main);
+}
+
+th {
+  background-color: var(--green-dark);
+  color: var(--white);
+  font-weight: bold;
+  font-size: 1em;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+tbody tr:hover {
+  background-color: #e6f7ff;
+  transform: scale(1.01);
+  transition: all 0.2s ease;
+}
+
+tbody td {
+  transition: background-color 0.2s ease;
+}
+
+/*----------------------------------------
+  Footer
+----------------------------------------*/
+footer {
+  margin-top: 40px;
+  padding: 20px;
+  background-color: var(--white);
+  border-top: 3px solid var(--blue-light);
+  border-radius: var(--border-radius);
+  text-align: center;
+  box-shadow: var(--box-shadow);
+}
+
+footer p {
+  margin: 5px 0;
+  color: var(--text-main);
+  font-size: 1em;
+}
+
+.admin-link {
+  margin-top: 15px;
+}
+
+.admin-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background: var(--green-dark);
+  color: var(--white);
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.admin-btn:hover {
+  background: #005533;
+  transform: translateY(-2px);
+}
+
+/*----------------------------------------
+  Responsive Design
+----------------------------------------*/
+@media (max-width: 768px) {
+  body {
+    padding: 10px 20px;
+  }
+  
+  header {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  
+  header h1 {
+    font-size: 1.5em;
+  }
+  
+  .counters {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 0 10px;
+  }
+  
+  .counter {
+    min-width: 300px;
+    max-width: 350px;
+    padding: 25px 30px;
+  }
+  
+  .counter span {
+    font-size: 1.2em;
+    min-height: 2.8em;
+  }
+  
+  .counter strong {
+    font-size: 2.8em;
+  }
+  
+  table {
+    font-size: 0.85em;
+  }
+  
+  th, td {
+    padding: 10px 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.3em;
+  }
+  
+  .counters {
+    gap: 15px;
+    margin: 30px 0;
+  }
+  
+  .counter {
+    min-width: 280px;
+    max-width: 320px;
+    padding: 22px 28px;
+  }
+  
+  .counter span {
+    font-size: 1.1em;
+    min-height: 2.6em;
+  }
+  
+  .counter strong {
+    font-size: 2.6em;
+  }
+  
+  table {
+    font-size: 0.8em;
+  }
+  
+  th, td {
+    padding: 8px 6px;
+  }
+}

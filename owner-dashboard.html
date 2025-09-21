@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم - مخزون الدعم الفني</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="dashboard-styles.css" />
+  <script src="shared-data.js"></script>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="logo.png.webp" alt="شعار الهيئة العامة للإحصاء">
+    </div>
+    <div class="title-container">
+      <h1>لوحة التحكم - مخزون الدعم الفني بجدة</h1>
+    </div>
+    <div class="user-controls">
+      <span>مرحباً، المدير</span>
+      <a href="index.html" class="back-btn" title="العودة للصفحة الرئيسية">🏠</a>
+      <button onclick="logout()" class="logout-btn">تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <nav class="dashboard-nav">
+    <button class="nav-btn active" onclick="showSection('surveys', event)">إدارة المسوحات</button>
+    <button class="nav-btn" onclick="showSection('laptops', event)">إدارة أجهزة الحاسب</button>
+    <button class="nav-btn" onclick="showSection('statistics', event)">الإحصائيات</button>
+    
+  </nav>
+
+  <!-- Surveys Management Section -->
+  <div id="surveys-section" class="dashboard-section active">
+    <div class="section-header">
+      <h2>إدارة المسوحات</h2>
+      <button onclick="addNewSurvey()" class="add-btn">إضافة مسح جديد</button>
+    </div>
+    
+    <div class="table-container">
+      <table id="surveysTable">
+        <thead>
+          <tr>
+            <th>اسم المسح</th>
+            <th>اسم المشرف</th>
+            <th>عدد الأجهزة المستلمة</th>
+            <th>حالة المسح</th>
+            <th>تاريخ انتهاء المسح</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="surveysTableBody">
+          <!-- Data will be populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Laptops Management Section -->
+  <div id="laptops-section" class="dashboard-section">
+    <div class="section-header">
+      <h2>إدارة أجهزة الحاسب المحمول</h2>
+      <button onclick="addNewLaptop()" class="add-btn">إضافة جهاز جديد</button>
+    </div>
+    
+    
+    <div class="table-container">
+      <table id="laptopsTable">
+        <thead>
+          <tr>
+            <th>اسم الموظف</th>
+            <th>رقم الجهاز</th>
+            <th>نوع الجهاز</th>
+            <th>تاريخ تسليم العهدة</th>
+            <th>تاريخ استلام العهدة</th>
+            <th>حالة الجهاز</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="laptopsTableBody">
+          <!-- Data will be populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Maintenance Contracts Section -->
+  <div id="maintenance-section" class="dashboard-section">
+    <div class="section-header">
+      <h2>عقود الصيانة</h2>
+      <button onclick="addNewContract()" class="add-btn">إضافة عقد جديد</button>
+    </div>
+    
+    <div class="table-container">
+      <table id="maintenanceTable">
+        <thead>
+          <tr>
+            <th>رقم الجهاز</th>
+            <th>نوع الجهاز</th>
+            <th>تاريخ بداية العقد</th>
+            <th>تاريخ انتهاء العقد</th>
+            <th>حالة العقد</th>
+            <th>الشركة المتعاقدة</th>
+            <th>الإجراءات</th>
+          </tr>
+        </thead>
+        <tbody id="maintenanceTableBody">
+          <!-- Data will be populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Statistics Section -->
+  
+  <div id="statistics-section" class="dashboard-section">
+    <div class="section-header">
+      <h2>الإحصائيات</h2>
+    </div>
+    
+    <div class="stats-grid">
+      <div class="stat-card">
+        <h3>إجمالي أجهزة Huawei 8 inch</h3>
+        <div class="stat-number" id="totalDevices8">832</div>
+        <div class="stat-controls">
+          <button onclick="updateStat('totalDevices8', -1)" class="stat-btn">-</button>
+          <button onclick="updateStat('totalDevices8', 1)" class="stat-btn">+</button>
+        </div>
+      </div>
+      <div class="stat-card">
+        <h3>إجمالي أجهزة Huawei 11 inch</h3>
+        <div class="stat-number" id="totalDevices11">90</div>
+        <div class="stat-controls">
+          <button onclick="updateStat('totalDevices11', -1)" class="stat-btn">-</button>
+          <button onclick="updateStat('totalDevices11', 1)" class="stat-btn">+</button>
+        </div>
+      </div>
+      <div class="stat-card">
+        <h3>في المخزون</h3>
+        <div class="stat-number" id="inWarehouse">594</div>
+        <div class="stat-controls">
+          <button onclick="updateStat('inWarehouse', -1)" class="stat-btn">-</button>
+          <button onclick="updateStat('inWarehouse', 1)" class="stat-btn">+</button>
+        </div>
+      </div>
+      <div class="stat-card">
+        <h3>في الميدان</h3>
+        <div class="stat-number" id="inField">208</div>
+        <div class="stat-controls">
+          <button onclick="updateStat('inField', -1)" class="stat-btn">-</button>
+          <button onclick="updateStat('inField', 1)" class="stat-btn">+</button>
+        </div>
+      </div>
+      <div class="stat-card">
+        <h3>إجمالي الأجهزة التالفة</h3>
+        <div class="stat-number" id="damagedDevices">42</div>
+        <div class="stat-controls">
+          <button onclick="updateStat('damagedDevices', -1)" class="stat-btn">-</button>
+          <button onclick="updateStat('damagedDevices', 1)" class="stat-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Adding/Editing -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="modalTitle">إضافة عنصر جديد</h2>
+      <form id="modalForm">
+        <div id="modalFields">
+          <!-- Dynamic form fields will be inserted here -->
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="save-btn">حفظ</button>
+          <button type="button" onclick="closeModal()" class="cancel-btn">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

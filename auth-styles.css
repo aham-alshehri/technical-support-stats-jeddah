@@ -1,0 +1,139 @@
+/*----------------------------------------
+  Authentication Styles
+----------------------------------------*/
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--blue-light) 100%);
+  padding: 20px;
+}
+
+.auth-card {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.auth-card .logo-container {
+  margin-bottom: 30px;
+}
+
+.auth-card img {
+  height: 80px;
+  width: auto;
+}
+
+.auth-card h1 {
+  color: var(--green-dark);
+  font-size: 1.8em;
+  margin-bottom: 30px;
+  font-weight: bold;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  text-align: right;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 1em;
+  transition: border-color 0.3s ease;
+  direction: rtl;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--blue-light);
+  box-shadow: 0 0 0 3px rgba(0, 153, 204, 0.1);
+}
+
+.auth-btn {
+  width: 100%;
+  padding: 12px;
+  background: var(--green-dark);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.auth-btn:hover {
+  background: #005533;
+  transform: translateY(-2px);
+}
+
+.error-message {
+  background: #ffebee;
+  color: #c62828;
+  padding: 10px;
+  border-radius: 5px;
+  margin-top: 15px;
+  border: 1px solid #ffcdd2;
+}
+.forgot-password {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.forgot-password a {
+  color: var(--blue-light);
+  text-decoration: none;
+  font-size: 0.9em;
+  transition: color 0.3s ease;
+}
+
+.forgot-password a:hover {
+  color: var(--green-dark);
+  text-decoration: underline;
+}
+
+.password-recovery {
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  border: 2px solid var(--blue-light);
+}
+
+.password-recovery h3 {
+  color: var(--green-dark);
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.contact-info {
+  background: var(--white);
+  padding: 15px;
+  border-radius: 8px;
+  margin: 15px 0;
+  text-align: right;
+}
+
+.contact-info p {
+  margin: 8px 0;
+  color: var(--text-main);
+}
+
+.contact-info strong {
+  color: var(--green-dark);
+}

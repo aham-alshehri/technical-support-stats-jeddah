@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تسجيل الدخول - مخزون الدعم الفني</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="auth-styles.css" />
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="logo-container">
+        <img src="logo.png.webp" alt="شعار الهيئة العامة للإحصاء">
+      </div>
+      <h1>تسجيل الدخول</h1>
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="username">اسم المستخدم</label>
+          <input type="text" id="username" name="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">كلمة المرور</label>
+          <input type="password" id="password" name="password" required>
+        </div>
+        <button type="submit" class="auth-btn">دخول</button>
+      </form>
+      <div class="forgot-password">
+        <a href="#" onclick="showPasswordRecovery()">نسيت كلمة المرور؟</a>
+      </div>
+      <div id="error-message" class="error-message" style="display: none;"></div>
+      
+      <!-- Password Recovery Modal -->
+      <div id="password-recovery" class="password-recovery" style="display: none;">
+        <h3>استرداد كلمة المرور</h3>
+        <p>للحصول على كلمة المرور، يرجى التواصل مع:</p>
+        <div class="contact-info">
+          <p><strong>ادارةالنظام:</strong> مها الشهري</p>
+          <p><strong>الهاتف:</strong> 0566874677</p>
+          <p><strong>البريد الإلكتروني:</strong> maham931@gmail.com</p>
+        </div>
+        <button onclick="hidePasswordRecovery()" class="auth-btn">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const errorDiv = document.getElementById('error-message');
+      
+      // Simple authentication (in real app, this would be server-side)
+      if (username === 'admin' && password === 'admin123') {
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('userRole', 'owner');
+        window.location.href = 'owner-dashboard.html';
+      } else {
+        errorDiv.textContent = 'اسم المستخدم أو كلمة المرور غير صحيحة';
+        errorDiv.style.display = 'block';
+      }
+    });
+    
+    function showPasswordRecovery() {
+      document.getElementById('password-recovery').style.display = 'block';
+    }
+    
+    function hidePasswordRecovery() {
+      document.getElementById('password-recovery').style.display = 'none';
+    }
+  </script>
+</body>
+</html>

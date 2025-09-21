@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مخزون الدعم الفني للهيئة العامة للإحصاء - جدة</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="shared-data.js"></script>
+  <script type="module" src="script.js"></script>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="logo.png.webp" alt="شعار الهيئة العامة للإحصاء">
+    </div>
+    <div class="title-container">
+      <h1>مخزون الدعم الفني للهيئة العامةللاحصاء بجدة</h1>
+    </div>
+  </header>
+
+  <div class="counters">
+    <div class="counter">
+      <span> اجمالي اجهزة هواوي 8 انش</span>
+      <strong>832</strong>
+    </div>
+    <div class="counter">
+      <span>في المخزون</span>
+      <strong>594</strong>
+    </div>
+    <div class="counter">
+      <span>في الميدان</span>
+      <strong>208</strong>
+    </div>
+    <div class="counter">
+      <span>اجمالي اجهزة  هواوي 11انش</span>
+      <strong>90</strong>
+    </div>
+    <div class="counter">
+      <span>إجمالي الأجهزة التالفة</span>
+      <strong id="damagedDevicesCounter">32</strong>
+    </div>
+    
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>اسم المسح</th>
+        <th>اسم المشرف</th>
+        <th>عدد الأجهزة المستلمة</th>
+        <th>حالة المسح</th>
+        <th>تاريخ انتهاء المسح</th>
+      </tr>
+    </thead>
+    <tbody id="surveysTableBody">
+      <!-- Data will be populated by JavaScript -->
+    </tbody>
+  </table>
+
+  <div class="table-section">
+    <h2>عهدة عمل اجهزة الحاسب  المحمول </h2>
+    <table>
+      <thead>
+        <tr>
+           <th>اسم الموظف</th>
+          <th>رقم الجهاز</th>
+          <th>نوع الجهاز</th>
+          <th>تاريخ تسليم العهدة</th>
+          <th>تاريخ  استلام العهدة</th>
+          <th>حالة الجهاز</th>
+        </tr>
+      </thead>
+      <tbody id="laptopsTableBody">
+        <!-- Data will be populated by JavaScript -->
+      </tbody>
+    </table>
+  </div>
+
+  <footer>
+    <p>الهيئة العامة للإحصاء - الدعم الفني جدة</p>
+    <p>آخر تحديث: <span id="lastUpdate"></span></p>
+    <div class="admin-link">
+      <a href="login.html" class="admin-btn">الدعم الفني</a>
+    </div>
+  </footer>
+
+  <script>
+    // Load surveys data into the table
+    function loadSurveysTable() {
+      const tbody = document.getElementById('surveysTableBody');
+      tbody.innerHTML = '';
+      
+      surveysData.forEach(survey => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${survey.name}</td>
+          <td>${survey.supervisor}</td>
+          <td>${survey.devices}</td>
+          <td>${survey.status}</td>
+          <td>${survey.endDate}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Load laptops data into the table
+    function loadLaptopsTable() {
+      const tbody = document.getElementById('laptopsTableBody');
+      tbody.innerHTML = '';
+      
+      laptopsData.forEach(laptop => {
+        const row = document.createElement('tr');
+        
+        // Format and display receipt date
+        let receiptDisplay = 'لا يزال مع الموظف';
+        if (laptop.receiveDate && laptop.receiveDate.trim() !== '') {
+          // Convert date format if needed (YYYY-MM-DD to DD/MM/YYYY)
+          const dateStr = laptop.receiveDate;
+          if (dateStr.includes('-')) {
+            const [year, month, day] = dateStr.split('-');
+            receiptDisplay = `${day}/${month}/${year}`;
+          } else {
+            receiptDisplay = dateStr;
+          }
+        }
+        
+        row.innerHTML = `
+          <td>${laptop.employee}</td>
+          <td>${laptop.deviceNumber}</td>
+          <td>${laptop.deviceType}</td>
+          <td>${laptop.deliveryDate}</td>
+          <td>${laptop.receiveDate || ''}</td>
+          <td>${laptop.status}</td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    // Update statistics counters
+    function updateCounters() {
+      const counters = document.querySelectorAll('.counter strong');
+      if (counters.length >= 5) {
+        counters[0].textContent = statisticsData.totalDevices8 || 832;
+        counters[1].textContent = statisticsData.inWarehouse || 594;
+        counters[2].textContent = statisticsData.inField || 208;
+        counters[3].textContent = statisticsData.totalDevices11 || 90;
+        counters[4].textContent = statisticsData.damagedDevices || 32;
+      }
+      console.log('Counters updated with:', statisticsData);
+    }
+
+    // Initialize page
+    document.addEventListener('DOMContentLoaded', function() {
+      // Load data first
+      loadData();
+      
+      loadSurveysTable();
+      loadLaptopsTable();
+      updateCounters();
+      
+      // Listen for data updates (same-tab synchronization)
+      window.addEventListener('dataUpdated', function(e) {
+        console.log('Data updated event received on main page');
+        surveysData = e.detail.surveys;
+        laptopsData = e.detail.laptops;
+        statisticsData = e.detail.statistics;
+        
+        loadSurveysTable();
+        loadLaptopsTable();
+        updateCounters();
+      });
+      
+      // Listen for storage changes (cross-tab synchronization)
+      window.addEventListener('storage', function(e) {
+        if (e.key === 'statisticsData' || e.key === 'surveysData' || e.key === 'laptopsData') {
+          console.log('Storage changed, updating main page');
+          loadData();
+          loadSurveysTable();
+          loadLaptopsTable();
+          updateCounters();
+        }
+      });
+      
+      // Listen for force refresh events
+      window.addEventListener('forceRefresh', function() {
+        console.log('Force refresh triggered');
+        loadData();
+        loadSurveysTable();
+        loadLaptopsTable();
+        updateCounters();
+      });
+    });
+
+    // Update the last update time
+    document.getElementById('lastUpdate').textContent = new Date().toLocaleDateString('ar-SA');
+  </script>
+</body>
+</html>
